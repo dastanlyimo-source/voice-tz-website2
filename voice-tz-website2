@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Voice TZ — Kinyerezi, Dar es Salaam</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Italiana&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --black: #080808;
+    --charcoal: #111111;
+    --smoke: #1A1A1A;
+    --white: #F5F0E8;
+    --red: #C0392B;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 48px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(192,57,43,0.08) 0%, transparent 70%),
+      linear-gradient(160deg, #0d0d0d 0%, #080808 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: #2ecc71;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(46,204,113,0); }
+  }
+  .badge-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+  }
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-family: 'Italiana', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.08em;
+    margin-top: 20px;
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,240,232,0.25);
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-rating {
+    position: absolute;
+    top: 50%;
+    right: 48px;
+    transform: translateY(-50%);
+    text-align: right;
+  }
+  .rating-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 1rem; letter-spacing: 4px; }
+  .rating-count { font-size: 0.7rem; letter-spacing: 0.15em; color: rgba(245,240,232,0.4); margin-top: 4px; text-transform: uppercase; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    padding: 0 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ticker-item::after { content: '✦'; font-size: 0.6rem; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 80vh;
+  }
+  .about-visual {
+    background:
+      linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 60%),
+      var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-visual-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .big-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.2);
+    user-select: none;
+  }
+  .about-visual-tag {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+  .about-content {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .about-content h2 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+  .about-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 20px;
+  }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pillar {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(201,168,76,0.03);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .pillar:hover { border-color: rgba(201,168,76,0.5); }
+  .pillar:hover::before { opacity: 1; }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .pillar-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .pillar-desc {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+    margin-top: 4px;
+  }
+
+  /* EXPERIENCE */
+  .experience {
+    background: var(--smoke);
+    padding: 100px 48px;
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .exp-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    color: var(--white);
+  }
+  .exp-header h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .exp-header p {
+    max-width: 300px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+    text-align: right;
+  }
+  .exp-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .exp-card {
+    background: var(--charcoal);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .exp-card:hover { background: #161616; }
+  .exp-card-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .exp-card:hover .exp-card-number { color: rgba(201,168,76,0.2); }
+  .exp-card h3 {
+    font-family: 'Italiana', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .exp-card p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+  .exp-card-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  /* ROOFTOP */
+  .rooftop {
+    height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .rooftop-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.03) 60px,
+        rgba(201,168,76,0.03) 61px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.03) 60px,
+        rgba(201,168,76,0.03) 61px
+      );
+  }
+  .rooftop-content { text-align: center; position: relative; z-index: 2; }
+  .rooftop-content .section-label { display: block; text-align: center; margin-bottom: 16px; }
+  .rooftop-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 24px;
+  }
+  .rooftop-content h2 span { color: var(--gold); }
+  .rooftop-features {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .rf-item {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rf-item::before { content: '✦'; color: var(--gold); font-size: 0.5rem; }
+
+  /* FULL MENU SECTION */
+  .menu-section {
+    padding: 100px 48px;
+    background: var(--black);
+  }
+  .menu-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .menu-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--white);
+  }
+  .menu-header h2 span { color: var(--gold); }
+  .menu-header p {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.4);
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+  }
+  /* Brand tabs */
+  .menu-brands {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .brand-tab {
+    flex: 1;
+    background: var(--smoke);
+    border: none;
+    padding: 28px 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .brand-tab .brand-tab-icon { font-size: 1.6rem; }
+  .brand-tab span { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.1em; color: var(--white); }
+  .brand-tab small { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.35); }
+  .brand-tab:hover { background: #1f1f1f; }
+  .brand-tab.active { background: var(--charcoal); border-bottom-color: var(--gold); }
+  .brand-tab.active span { color: var(--gold); }
+  /* Category tabs */
+  .brand-menu { background: var(--charcoal); }
+  .brand-menu.hidden { display: none; }
+  .menu-cat-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .menu-cat-tabs::-webkit-scrollbar { display: none; }
+  .cat-tab {
+    background: transparent;
+    border: none;
+    padding: 16px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .cat-tab:hover { color: var(--white); }
+  .cat-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .cat-panel { padding: 40px 0; }
+  .cat-panel.hidden { display: none; }
+  /* Two column menu */
+  .menu-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .menu-col-card {
+    background: var(--charcoal);
+    padding: 32px 36px;
+  }
+  .menu-col-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .menu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.04);
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.75);
+  }
+  .menu-row span:first-child { flex: 1; }
+  .menu-row span:first-child small {
+    display: block;
+    font-size: 0.68rem;
+    color: rgba(245,240,232,0.35);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .menu-row span:last-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .menu-row.menu-highlight {
+    background: rgba(201,168,76,0.06);
+    padding-left: 10px;
+    padding-right: 10px;
+    margin: 4px -10px;
+    border-radius: 2px;
+    border-bottom: none;
+  }
+  .menu-row.menu-highlight span:first-child { color: var(--white); font-weight: 500; }
+  @media (max-width: 768px) {
+    .menu-two-col { grid-template-columns: 1fr; }
+    .menu-col-card { padding: 24px 20px; }
+    .menu-brands { flex-direction: column; }
+  }
+
+  /* HOURS + CONTACT */
+  .info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .info-hours {
+    background: var(--gold);
+    padding: 80px 64px;
+    color: var(--black);
+  }
+  .info-hours .section-label { color: rgba(8,8,8,0.5); }
+  .info-hours h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 36px;
+    color: var(--black);
+  }
+  .hours-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(8,8,8,0.15);
+    font-size: 0.9rem;
+  }
+  .hours-item .day { font-weight: 500; }
+  .hours-item .time { opacity: 0.6; }
+  .hours-highlight { color: var(--black); font-weight: 700; }
+
+  .info-contact {
+    background: var(--charcoal);
+    padding: 80px 64px;
+  }
+  .info-contact h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 36px;
+  }
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 0.95rem;
+    color: var(--white);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.1em;
+  }
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+  .social-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .social-link:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .hero-rating { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-visual { min-height: 300px; }
+    .about-content { padding: 60px 24px; }
+    .exp-cards { grid-template-columns: 1fr; gap: 1px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-section { grid-template-columns: 1fr; }
+    .experience { padding: 80px 24px; }
+    .exp-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .exp-header p { text-align: left; }
+    .menu-section { padding: 80px 24px; }
+    .info-hours, .info-contact { padding: 60px 24px; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The Voice TZ</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:0622883837" class="btn-primary" style="padding:12px 28px;font-size:0.7rem;">Reserve Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-rating">
+    <div class="rating-number">4.6</div>
+    <div class="rating-stars">★★★★★</div>
+    <div class="rating-count">217 Reviews</div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    <span class="badge-text">Open 24 Hours · Dar es Salaam</span>
+  </div>
+
+  <h1 class="hero-title">
+    The<br><span>Voice</span>
+  </h1>
+  <p class="hero-sub">Where Entertainment Starts and Never Ends</p>
+
+  <div class="hero-cta">
+    <a href="tel:0622883837" class="btn-primary">Call Us</a>
+    <a href="https://www.instagram.com/thevoice_tz_" target="_blank" class="btn-outline">View Menu</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">Food</span>
+    <span class="ticker-item">Drinks</span>
+    <span class="ticker-item">Music</span>
+    <span class="ticker-item">Live Bands</span>
+    <span class="ticker-item">Rooftop</span>
+    <span class="ticker-item">Great Cocktails</span>
+    <span class="ticker-item">Outdoor Seating</span>
+    <span class="ticker-item">Kinyerezi</span>
+    <span class="ticker-item">Food</span>
+    <span class="ticker-item">Drinks</span>
+    <span class="ticker-item">Music</span>
+    <span class="ticker-item">Live Bands</span>
+    <span class="ticker-item">Rooftop</span>
+    <span class="ticker-item">Great Cocktails</span>
+    <span class="ticker-item">Outdoor Seating</span>
+    <span class="ticker-item">Kinyerezi</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-visual-inner">
+      <div class="big-letter">V</div>
+    </div>
+    <div class="about-visual-tag">Est. Kinyerezi · DSM</div>
+  </div>
+  <div class="about-content fade-in">
+    <div class="section-label">Our Story</div>
+    <h2>More than a Nightclub. A Feeling.</h2>
+    <p>Nestled in the heart of Kinyerezi, Dar es Salaam, The Voice TZ is the city's most celebrated entertainment destination. We bring together the finest food, crafted cocktails, electrifying music, and live performances under one roof.</p>
+    <p>Whether you're here for a quiet evening or an all-night celebration — the energy is always right.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🍽️</div>
+        <div class="pillar-name">Food</div>
+        <div class="pillar-desc">Curated bites & full meals</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🍸</div>
+        <div class="pillar-name">Drinks</div>
+        <div class="pillar-desc">Craft cocktails & spirits</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎵</div>
+        <div class="pillar-name">Music</div>
+        <div class="pillar-desc">DJ sets & live acts</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎤</div>
+        <div class="pillar-name">Live Bands</div>
+        <div class="pillar-desc">Regular live performances</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-header fade-in">
+    <h2>The <em>Full</em><br>Experience</h2>
+    <p>Every visit is designed to be unforgettable. From the rooftop views to the dance floor energy.</p>
+  </div>
+  <div class="exp-cards">
+    <div class="exp-card fade-in">
+      <div class="exp-card-number">01</div>
+      <div class="exp-card-line"></div>
+      <h3>Live Entertainment</h3>
+      <p>Regular live band performances and DJ sets that keep the energy alive from sunset to sunrise.</p>
+    </div>
+    <div class="exp-card fade-in" style="transition-delay:0.1s">
+      <div class="exp-card-number">02</div>
+      <div class="exp-card-line"></div>
+      <h3>Rooftop Vibes</h3>
+      <p>Sip cocktails under the open Dar es Salaam sky. Rooftop and outdoor seating with a view to match the mood.</p>
+    </div>
+    <div class="exp-card fade-in" style="transition-delay:0.2s">
+      <div class="exp-card-number">03</div>
+      <div class="exp-card-line"></div>
+      <h3>Craft Cocktails</h3>
+      <p>Our bar team crafts cocktails that are as memorable as the night itself. Classics, signatures, and everything in between.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROOFTOP -->
+<section class="rooftop">
+  <div class="rooftop-bg"></div>
+  <div class="rooftop-content fade-in">
+    <span class="section-label">Premium Seating</span>
+    <h2>Rooftop<br><span>Above It All</span></h2>
+    <div class="rooftop-features">
+      <span class="rf-item">Rooftop Seating</span>
+      <span class="rf-item">Outdoor Terrace</span>
+      <span class="rf-item">Open Air Bar</span>
+      <span class="rf-item">Night Views</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header fade-in">
+    <div class="section-label">Eat & Drink</div>
+    <h2>The <span>Menu</span></h2>
+    <p>All prices in Tanzanian Shillings (TZS)</p>
+  </div>
+
+  <!-- Brand tabs -->
+  <div class="menu-brands fade-in">
+    <button class="brand-tab active" onclick="switchBrand('brew')">
+      <span class="brand-tab-icon">☕</span>
+      <span>Brown Brew</span>
+      <small>Café & Coffee</small>
+    </button>
+    <button class="brand-tab" onclick="switchBrand('bar')">
+      <span class="brand-tab-icon">🍸</span>
+      <span>The Voice TZ Bar</span>
+      <small>Cocktails · Spirits · Wine</small>
+    </button>
+  </div>
+
+  <!-- BROWN BREW MENU -->
+  <div id="menu-brew" class="brand-menu">
+    <div class="menu-cat-tabs">
+      <button class="cat-tab active" onclick="switchCat('brew','coffee')">Coffee</button>
+      <button class="cat-tab" onclick="switchCat('brew','juices')">Juices & Smoothies</button>
+      <button class="cat-tab" onclick="switchCat('brew','snacks')">Snacks & Desserts</button>
+    </div>
+
+    <!-- Coffee & Tea -->
+    <div id="brew-coffee" class="cat-panel">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">☕ Hot Coffee</div>
+          <div class="menu-row"><span>Single Espresso</span><span>4,000</span></div>
+          <div class="menu-row"><span>Double Espresso</span><span>5,000</span></div>
+          <div class="menu-row"><span>Macchiato</span><span>5,000</span></div>
+          <div class="menu-row"><span>Americano</span><span>5,000</span></div>
+          <div class="menu-row"><span>Cappuccino</span><span>6,000</span></div>
+          <div class="menu-row"><span>Cafe Latte</span><span>7,000</span></div>
+          <div class="menu-row"><span>Mochachino</span><span>9,000</span></div>
+          <div class="menu-row"><span>Hot Chocolate</span><span>8,000</span></div>
+          <div class="menu-row"><span>Matcha Latte</span><span>10,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🧊 Cold Coffee</div>
+          <div class="menu-row"><span>Black Iced Coffee</span><span>6,000</span></div>
+          <div class="menu-row"><span>White Iced Coffee</span><span>8,000</span></div>
+          <div class="menu-row"><span>Strawberry Iced Coffee</span><span>9,000</span></div>
+          <div class="menu-row"><span>Affogato Iced Coffee</span><span>8,000</span></div>
+          <div class="menu-row"><span>Matcha Iced Latte</span><span>10,000</span></div>
+          <div class="menu-row"><span>Frappe</span><span>10,000</span></div>
+          <div class="menu-row"><span>Mocha Frappe</span><span>10,000</span></div>
+          <div class="menu-row"><span>Caramel Frappe</span><span>10,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍵 Hot Tea</div>
+          <div class="menu-row"><span>Black Tea</span><span>2,000</span></div>
+          <div class="menu-row"><span>Milk</span><span>3,000</span></div>
+          <div class="menu-row"><span>Milk Tea</span><span>3,000</span></div>
+          <div class="menu-row"><span>Ginger Tea</span><span>3,000</span></div>
+          <div class="menu-row"><span>Dawa Tea</span><span>3,000</span></div>
+          <div class="menu-row"><span>Green Tea</span><span>3,000</span></div>
+          <div class="menu-row"><span>Lemon Tea</span><span>3,000</span></div>
+          <div class="menu-row"><span>Hibiscus Tea</span><span>4,000</span></div>
+          <div class="menu-row"><span>Masala Tea</span><span>4,000</span></div>
+          <div class="menu-row"><span>Mint Tea</span><span>4,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🧊 Cold Tea</div>
+          <div class="menu-row"><span>Black Iced Tea</span><span>5,000</span></div>
+          <div class="menu-row"><span>Lemon Iced Tea</span><span>5,000</span></div>
+          <div class="menu-row"><span>White Iced Tea</span><span>7,000</span></div>
+          <div class="menu-row"><span>Hibiscus Iced Tea</span><span>5,000</span></div>
+          <div class="menu-row"><span>Passion Iced Tea</span><span>6,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Juices & Smoothies -->
+    <div id="brew-juices" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍊 Fresh Juices</div>
+          <div class="menu-row"><span>Mango Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Pineapple Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Passion Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Avocado Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Lemon Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Orange Juice</span><span>7,000</span></div>
+          <div class="menu-row"><span>Watermelon Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Beetroot Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Carrot Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Mixed Juice</span><span>7,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🥤 Smoothies</div>
+          <div class="menu-row"><span>Mango Smoothie</span><span>10,000</span></div>
+          <div class="menu-row"><span>Banana Smoothie</span><span>10,000</span></div>
+          <div class="menu-row"><span>Passion Smoothie</span><span>10,000</span></div>
+          <div class="menu-row"><span>Detox Smoothie</span><span>10,000</span></div>
+          <div class="menu-row"><span>The Voice' Smoothie</span><span>12,000</span></div>
+          <div class="menu-row"><span>Tende Smoothie</span><span>10,000</span></div>
+          <div class="menu-row"><span>Tropical Smoothie</span><span>12,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍦 Ice Cream</div>
+          <div class="menu-row"><span>Ice Cream (various flavours)</span><span>6,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🥛 Shakes</div>
+          <div class="menu-row"><span>Vanilla Shake</span><span>10,000</span></div>
+          <div class="menu-row"><span>Chocolate Shake</span><span>10,000</span></div>
+          <div class="menu-row"><span>Strawberry Shake</span><span>10,000</span></div>
+          <div class="menu-row"><span>Banana Shake</span><span>12,000</span></div>
+          <div class="menu-row"><span>Oreo Shake</span><span>12,000</span></div>
+          <div class="menu-row"><span>Mango Shake</span><span>12,000</span></div>
+          <div class="menu-row"><span>Espresso Shake</span><span>12,000</span></div>
+          <div class="menu-row"><span>Avocado Shake</span><span>12,000</span></div>
+          <div class="menu-row"><span>Tende Shake</span><span>12,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snacks & Desserts -->
+    <div id="brew-snacks" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🥙 Snacks & Bites</div>
+          <div class="menu-row"><span>Samosa (2 pcs)</span><span>3,000</span></div>
+          <div class="menu-row"><span>Boiled Eggs</span><span>1,000</span></div>
+          <div class="menu-row"><span>Fried Eggs</span><span>3,000</span></div>
+          <div class="menu-row"><span>Doughnuts</span><span>1,000</span></div>
+          <div class="menu-row"><span>Beef Sausage (2 pcs)</span><span>3,000</span></div>
+          <div class="menu-row"><span>Cashew Nuts</span><span>10,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🎂 Cakes & Desserts</div>
+          <div class="menu-row"><span>Cupcake</span><span>2,000</span></div>
+          <div class="menu-row"><span>Creamy Cupcake</span><span>2,000</span></div>
+          <div class="menu-row"><span>Lamington Cake</span><span>2,000</span></div>
+          <div class="menu-row"><span>Tea Scones</span><span>2,000</span></div>
+          <div class="menu-row"><span>Vanilla Cake Slice</span><span>5,000</span></div>
+          <div class="menu-row"><span>Chocolate Cake Slice</span><span>7,000</span></div>
+          <div class="menu-row"><span>Red Velvet Cake Slice</span><span>7,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🎂 Whole Cakes</div>
+          <div class="menu-row"><span>½kg Cake</span><span>30,000</span></div>
+          <div class="menu-row"><span>1kg Cake</span><span>50,000</span></div>
+          <div class="menu-row"><span>2kg Cake</span><span>90,000</span></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end brew -->
+
+  <!-- THE VOICE TZ BAR MENU -->
+  <div id="menu-bar" class="brand-menu hidden">
+    <div class="menu-cat-tabs">
+      <button class="cat-tab active" onclick="switchCat('bar','cocktails')">Cocktails</button>
+      <button class="cat-tab" onclick="switchCat('bar','mocktails')">Mocktails</button>
+      <button class="cat-tab" onclick="switchCat('bar','spirits')">Whisky & Spirits</button>
+      <button class="cat-tab" onclick="switchCat('bar','wines')">Wines & Beer</button>
+      <button class="cat-tab" onclick="switchCat('bar','softdrinks')">Soft Drinks</button>
+    </div>
+
+    <!-- Cocktails -->
+    <div id="bar-cocktails" class="cat-panel">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍸 Cocktails</div>
+          <div class="menu-row"><span>Blood Mary <small>Vodka, tomato juice, celery, Worcestershire, lemon</small></span><span>15,000</span></div>
+          <div class="menu-row"><span>Margarita <small>Tequila, triple sec, lemon juice, crushed ice</small></span><span>15,000</span></div>
+          <div class="menu-row"><span>Mojito <small>Rum, sugar, lemon, crushed ice, soda · passion / strawberry</small></span><span>10,000</span></div>
+          <div class="menu-row"><span>Pinacolada <small>Pineapple juice, rum, coconut cream</small></span><span>15,000</span></div>
+          <div class="menu-row menu-highlight"><span>The Voice Dream ⭐ <small>Gin, Bacardi, vodka, tequila, triple sec, lemon, blue Curaçao, Redbull</small></span><span>20,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍹 More Cocktails</div>
+          <div class="menu-row"><span>Blue Lagoon <small>Vodka, blue curaçao, lemon, crushed ice</small></span><span>12,000</span></div>
+          <div class="menu-row"><span>Caipirinha <small>Cachaça, lemon, crushed ice</small></span><span>10,000</span></div>
+          <div class="menu-row"><span>Sex on the Beach <small>Vodka, triple sec, cranberry juice, orange juice</small></span><span>15,000</span></div>
+          <div class="menu-row"><span>Long Island Iced Tea <small>Rum, gin, vodka, tequila, triple sec, coke</small></span><span>20,000</span></div>
+          <div class="menu-row"><span>Cosmopolitan <small>Vodka, Cointreau, cranberry juice, lime</small></span><span>15,000</span></div>
+          <div class="menu-row"><span>Dawa <small>Vodka, honey, lemon, mint soda</small></span><span>15,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mocktails -->
+    <div id="bar-mocktails" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🥤 Mocktails</div>
+          <div class="menu-row"><span>Pineapple Ginger Mocktail</span><span>12,000</span></div>
+          <div class="menu-row menu-highlight"><span>The Voice Special ⭐ <small>Pineapple juice, ginger honey, lime juice, mint garnish</small></span><span>12,000</span></div>
+          <div class="menu-row"><span>Extra <small>Celery, lemon, green apple, cucumber, ginger</small></span><span>12,000</span></div>
+          <div class="menu-row"><span>Virgin Colada</span><span>12,000</span></div>
+          <div class="menu-row"><span>Spicy Watermelon <small>Sugar syrup, lime juice, mint, ice, watermelon juice</small></span><span>12,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🧃 More Mocktails</div>
+          <div class="menu-row"><span>Orange Mango Punch <small>Mango syrup, lemon sorbet, orange sparkling H₂O</small></span><span>12,000</span></div>
+          <div class="menu-row"><span>Tropical Smoothie <small>Mixed tropical fruit yoghurt</small></span><span>12,000</span></div>
+          <div class="menu-row"><span>Virgin Mojito Classic</span><span>12,000</span></div>
+          <div class="menu-row"><span>Flavoured Mojito <small>Strawberry / Mango passion</small></span><span>12,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Whisky & Spirits -->
+    <div id="bar-spirits" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🥃 Whisky</div>
+          <div class="menu-row"><span>Ballantines 200ml / 750ml</span><span>30,000 / 80,000</span></div>
+          <div class="menu-row"><span>Black &amp; White 200ml / 750ml</span><span>20,000 / 40,000</span></div>
+          <div class="menu-row"><span>Captain Morgan 200ml</span><span>25,000</span></div>
+          <div class="menu-row"><span>Captain Morgan Gold 750ml</span><span>50,000</span></div>
+          <div class="menu-row"><span>Chivas Regal 12Yo 1ltr</span><span>240,000</span></div>
+          <div class="menu-row"><span>Chivas Regal 18Yo 750ml</span><span>350,000</span></div>
+          <div class="menu-row"><span>Glenfiddich 12Yo 750ml</span><span>220,000</span></div>
+          <div class="menu-row"><span>Glenfiddich 18Yo 750ml</span><span>400,000</span></div>
+          <div class="menu-row"><span>Grants 200ml / 350ml / 750ml</span><span>25k / 45k / 70k</span></div>
+          <div class="menu-row"><span>Jack Daniels 200ml / 350ml / 750ml</span><span>40k / 65k / 130k</span></div>
+          <div class="menu-row"><span>Jameson Black 200ml / 300ml</span><span>40,000 / 50,000</span></div>
+          <div class="menu-row"><span>Jameson Whiskey 750ml</span><span>100,000</span></div>
+          <div class="menu-row"><span>Johnnie Walker Red 200ml / 750ml</span><span>30,000 / 70,000</span></div>
+          <div class="menu-row"><span>Johnnie Walker Black 750ml</span><span>140,000</span></div>
+          <div class="menu-row menu-highlight"><span>Johnnie Walker Blue 750ml</span><span>1,000,000</span></div>
+          <div class="menu-row menu-highlight"><span>Chivas Regal Ultra 25Yo 700ml</span><span>1,500,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🍸 Vodka</div>
+          <div class="menu-row"><span>Absolut Vodka 200ml / 375ml / 750ml / 1ltr</span><span>35k / 60k / 80k / 110k</span></div>
+          <div class="menu-row"><span>Ciroc 750ml / 1ltr</span><span>150,000 / 250,000</span></div>
+          <div class="menu-row"><span>Magic Moment</span><span>30,000</span></div>
+          <div class="menu-row"><span>Smirnoff Vodka 250ml / 750ml</span><span>25,000 / 80,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🌿 Gin</div>
+          <div class="menu-row"><span>Gordons Dry Gin 200ml / 750ml</span><span>25,000 / 70,000</span></div>
+          <div class="menu-row"><span>Gordons Pink Gin 750ml</span><span>80,000</span></div>
+          <div class="menu-row"><span>Hendrick Gin</span><span>200,000</span></div>
+          <div class="menu-row"><span>Johari Gin</span><span>120,000</span></div>
+          <div class="menu-row"><span>Tanqueray No.10 1ltr</span><span>250,000</span></div>
+          <div class="menu-row"><span>Tanqueray London 750ml</span><span>90,000</span></div>
+          <div class="menu-row"><span>Konyagi 200ml / 500ml / 750ml</span><span>10k / 15k / 25k</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🥃 Liquor</div>
+          <div class="menu-row"><span>Amarula 200ml / 375ml / 750ml / 1ltr</span><span>25k / 35k / 60k / 100k</span></div>
+          <div class="menu-row"><span>Aperol 700ml</span><span>140,000</span></div>
+          <div class="menu-row"><span>Baileys 375ml</span><span>25,000</span></div>
+          <div class="menu-row"><span>Baileys Original 750ml</span><span>70,000</span></div>
+          <div class="menu-row"><span>Jagermeister 350ml / 750ml</span><span>50,000 / 90,000</span></div>
+          <div class="menu-row"><span>Kahlua 700ml</span><span>80,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🌵 Tequila &amp; Brandy</div>
+          <div class="menu-row"><span>Camino Tequila</span><span>75,000</span></div>
+          <div class="menu-row"><span>Hennessy VSOP 700ml</span><span>300,000</span></div>
+          <div class="menu-row"><span>Hennessy VS Cognac 700ml</span><span>200,000</span></div>
+          <div class="menu-row"><span>Martell XO</span><span>1,300,000</span></div>
+          <div class="menu-row"><span>Remmy Martin V.S.O.P</span><span>300,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wines & Beer -->
+    <div id="bar-wines" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍷 Wines</div>
+          <div class="menu-row"><span>Drostdy Hof Red / White 375ml</span><span>20,000</span></div>
+          <div class="menu-row"><span>Drostdy Hof Red / White 750ml</span><span>30,000</span></div>
+          <div class="menu-row"><span>Four Cousins Red / White</span><span>35,000</span></div>
+          <div class="menu-row"><span>Franco Dry / Sweet Red / White 750ml</span><span>30,000</span></div>
+          <div class="menu-row"><span>KWV Classic range 750ml</span><span>50,000</span></div>
+          <div class="menu-row"><span>Jacobs Creek Classic Chardonnay</span><span>70,000</span></div>
+          <div class="menu-row"><span>Jacobs Creek Shiraz 750ml</span><span>80,000</span></div>
+          <div class="menu-row"><span>Marengo Classic Bianco / Rosso 1ltr</span><span>70,000</span></div>
+          <div class="menu-row"><span>Martine Rose</span><span>80,000</span></div>
+          <div class="menu-row"><span>Nederburg range 750ml</span><span>60,000</span></div>
+          <div class="menu-col-title" style="margin-top:24px">🥂 Champagne &amp; Sparkling</div>
+          <div class="menu-row"><span>Chamdor Sparkling</span><span>35,000</span></div>
+          <div class="menu-row"><span>Freixenet Cordon Negro 750ml</span><span>80,000</span></div>
+          <div class="menu-row"><span>Hola Barcelona Rose 750ml</span><span>90,000</span></div>
+          <div class="menu-row"><span>Marengo Sparkling Brut 750ml</span><span>60,000</span></div>
+          <div class="menu-row menu-highlight"><span>Moët &amp; Chandon Impel Brut 750ml</span><span>300,000</span></div>
+          <div class="menu-row menu-highlight"><span>Mumm Champagne Brut 750ml</span><span>300,000</span></div>
+          <div class="menu-row menu-highlight"><span>Mumm Champagne Rose 750ml</span><span>350,000</span></div>
+          <div class="menu-row"><span>Provette Rose Wine</span><span>60,000</span></div>
+          <div class="menu-row"><span>Stellenrust Sparkling Chenin Blanc</span><span>50,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🍺 Beer</div>
+          <div class="menu-row"><span>Castle Lager / Lite btl</span><span>5,000</span></div>
+          <div class="menu-row"><span>Kilimanjaro Lager / Light</span><span>5,000</span></div>
+          <div class="menu-row"><span>Safari Lager btl</span><span>5,000</span></div>
+          <div class="menu-row"><span>Serengeti Lager / Lemon / Lite btl</span><span>5,000</span></div>
+          <div class="menu-row"><span>Castle Lite Can / Kilimanjaro Can / Safari Lager Can</span><span>5,500</span></div>
+          <div class="menu-row"><span>Corona Extra</span><span>7,000</span></div>
+          <div class="menu-row"><span>Reds btl / can</span><span>7,000</span></div>
+          <div class="menu-row"><span>Heineken Silver Can</span><span>6,500</span></div>
+          <div class="menu-row"><span>Brutal Fruit</span><span>7,000</span></div>
+          <div class="menu-row"><span>Desperado</span><span>7,000</span></div>
+          <div class="menu-row"><span>Flying Fish</span><span>7,000</span></div>
+          <div class="menu-row"><span>Guinness</span><span>7,000</span></div>
+          <div class="menu-row"><span>Heineken 330ml</span><span>7,000</span></div>
+          <div class="menu-row"><span>Savanna 330ml</span><span>7,000</span></div>
+          <div class="menu-row"><span>Smirnoff Ice Black / Double Black</span><span>7,000</span></div>
+          <div class="menu-row"><span>Smirnoff Ice Pineapple</span><span>7,000</span></div>
+          <div class="menu-row"><span>Windhoek Lager</span><span>7,000</span></div>
+          <div class="menu-row"><span>Hunters Gold</span><span>7,000</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Drinks -->
+    <div id="bar-softdrinks" class="cat-panel hidden">
+      <div class="menu-two-col">
+        <div class="menu-col-card">
+          <div class="menu-col-title">🥤 Soft Drinks</div>
+          <div class="menu-row"><span>Coca Cola / Sprite / Stoney / Soda Water</span><span>2,000</span></div>
+          <div class="menu-row"><span>Fanta Orange / Passion / Pineapple</span><span>2,000</span></div>
+          <div class="menu-row"><span>Bitter Lemon / Tonic Water</span><span>2,000</span></div>
+          <div class="menu-row"><span>Hill Water 500ml</span><span>2,000</span></div>
+          <div class="menu-row"><span>Dew Drop 500ml</span><span>2,000</span></div>
+          <div class="menu-row"><span>Sparletta</span><span>2,000</span></div>
+          <div class="menu-row"><span>Bavaria / Bavaria Can</span><span>5,000</span></div>
+          <div class="menu-row"><span>Grand Malta</span><span>5,000</span></div>
+          <div class="menu-row"><span>Hill Premium 770ml</span><span>3,000</span></div>
+          <div class="menu-row"><span>Hill Sparkling Water 750ml</span><span>4,000</span></div>
+          <div class="menu-row"><span>Redbull</span><span>7,000</span></div>
+          <div class="menu-row"><span>Switch</span><span>6,000</span></div>
+          <div class="menu-row"><span>Ceres Juice</span><span>10,000</span></div>
+          <div class="menu-row"><span>Azam Juice</span><span>6,000</span></div>
+          <div class="menu-row"><span>Cranberry Juice</span><span>15,000</span></div>
+          <div class="menu-row"><span>Take Away (Cola, Sprite, Stoney, Fanta, Soda, Tonic)</span><span>3,000</span></div>
+        </div>
+        <div class="menu-col-card">
+          <div class="menu-col-title">🚬 Cigarettes</div>
+          <div class="menu-row"><span>Camel Black</span><span>10,000</span></div>
+          <div class="menu-row"><span>Embassy Double Click / King / Light</span><span>10,000</span></div>
+          <div class="menu-row"><span>Portsman King Size</span><span>13,000</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end bar -->
+
+</section>
+
+<!-- HOURS + CONTACT -->
+<section class="info-section" id="contact">
+  <div class="info-hours fade-in">
+    <div class="section-label">We Are Always Here</div>
+    <h2>Hours</h2>
+    <div class="hours-item">
+      <span class="day">Monday – Sunday</span>
+      <span class="time hours-highlight">Open 24 Hours</span>
+    </div>
+    <div class="hours-item">
+      <span class="day">Public Holidays</span>
+      <span class="time hours-highlight">Open 24 Hours</span>
+    </div>
+    <div style="margin-top:40px; font-size:0.85rem; opacity:0.6; line-height:1.7;">
+      The Voice TZ never closes.<br>Come any time. Stay as long as you like.
+    </div>
+  </div>
+  <div class="info-contact fade-in">
+    <div class="section-label">Find Us</div>
+    <h2>Contact</h2>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">0622 883 837</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Kinyerezi, Dar es Salaam<br>5545+5MJ 8121 Kinyerezi</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📸</div>
+      <div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@thevoice_tz_</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🍽️</div>
+      <div>
+        <div class="contact-label">Menu Instagram</div>
+        <div class="contact-value">@thevoicetz.menu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Voice TZ</div>
+  <div class="footer-copy">© 2026 The Voice TZ · Kinyerezi, Dar es Salaam · All Rights Reserved</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/thevoice_tz_" target="_blank" class="social-link">Instagram</a>
+    <a href="tel:0622883837" class="social-link">Call</a>
+  </div>
+</footer>
+
+<script>
+  // Brand & category switching
+  function switchBrand(brand) {
+    document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.brand-menu').forEach(m => m.classList.add('hidden'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('menu-' + brand).classList.remove('hidden');
+  }
+  function switchCat(brand, cat) {
+    const menu = document.getElementById('menu-' + brand);
+    menu.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    menu.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
+    event.currentTarget.classList.add('active');
+    document.getElementById(brand + '-' + cat).classList.remove('hidden');
+  }
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll fade-in
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  faders.forEach(f => observer.observe(f));
+</script>
+
+</body>
+</html>
